@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block title %}Filter{% endblock %} {% block content %}
+<div class="container mt-5">
+  <h2 class="text-center">Low / High / Band Pass Filter</h2>
+  <form action="/filter/" enctype="multipart/form-data" method="post" class="mt-4">
+    <div class="mb-3">
+      <label>Pilih Gambar:</label>
+      <input name="file" type="file" accept="image/*" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Pilih Filter:</label>
+      <select name="filter_type" class="form-select" required>
+        <option value="low">Low Pass Filter (Blur)</option>
+        <option value="high">High Pass Filter (Sharpen)</option>
+        <option value="band">Band Pass Filter</option>
+      </select>
+    </div>
+    <div class="text-center">
+      <input type="submit" value="Terapkan Filter" class="btn btn-primary" />
+    </div>
+  </form>
+</div>
+{% endblock %}
